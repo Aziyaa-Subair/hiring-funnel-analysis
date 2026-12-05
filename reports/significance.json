@@ -1,0 +1,41 @@
+{
+  "chi_square": {
+    "chi2": 18.89994055849587,
+    "p_value": 0.000822328058222342,
+    "dof": 4,
+    "cramers_v": 0.06148160791406788,
+    "min_expected": 29.3136,
+    "n": 5000
+  },
+  "planned": [
+    {
+      "a": "Referral",
+      "b": "Job Board",
+      "rate_a": 0.0727580372250423,
+      "rate_b": 0.03333333333333333,
+      "diff": 0.03942470389170897,
+      "ci_low": 0.01620472283195651,
+      "ci_high": 0.06264468495146143,
+      "ratio": 2.182741116751269,
+      "z": 3.75517479239889,
+      "p_value": 0.00017322054702025163
+    },
+    {
+      "a": "LinkedIn",
+      "b": "Company Website",
+      "rate_a": 0.05626255860683188,
+      "rate_b": 0.055396370582617004,
+      "diff": 0.000866188024214877,
+      "ci_low": -0.01726170760957409,
+      "ci_high": 0.018994083658003844,
+      "ratio": 1.0156361872647064,
+      "z": 0.09353270971698695,
+      "p_value": 0.9254803649886546
+    }
+  ],
+  "conclusions": [
+    "Chi-square test: \u03c7\u00b2(4) = 18.9, p = 0.0008, Cram\u00e9r's V = 0.061. So hire rate depends on source channel. The effect size is negligible: significant does not mean big, and channel explains only a little of who gets hired.",
+    "Referral hires at 7.3% vs Job Board at 3.3% (difference +3.9 percentage points, 95% CI +1.6 to +6.3; p < 0.001). This gap is unlikely to be chance.",
+    "LinkedIn hires at 5.6% vs Company Website at 5.5% (difference +0.1 percentage points, 95% CI -1.7 to +1.9; p = 0.925). Not significant: the CI includes zero, so the data are consistent with no difference. That is not proof the channels are equal; it means any gap is too small to detect here."
+  ]
+}
