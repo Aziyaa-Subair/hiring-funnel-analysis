@@ -1,0 +1,11 @@
+,coef,odds_ratio,p_value
+Intercept,-9.1579,0.0001,0.0
+"C(source_channel, Treatment('Job Board'))[T.Agency]",-0.5392,0.5832,0.1324
+"C(source_channel, Treatment('Job Board'))[T.Company Website]",0.4961,1.6422,0.0852
+"C(source_channel, Treatment('Job Board'))[T.LinkedIn]",0.4609,1.5856,0.0821
+"C(source_channel, Treatment('Job Board'))[T.Referral]",0.2058,1.2285,0.5197
+C(role_family)[T.Marketing],0.3929,1.4813,0.1881
+C(role_family)[T.Operations],0.0268,1.0272,0.9304
+C(role_family)[T.Sales],0.1372,1.147,0.5986
+C(role_family)[T.Support],0.327,1.3868,0.2043
+assessment_score,0.1082,1.1142,0.0

@@ -1,0 +1,5 @@
+{
+  "test_roc_auc": 0.7983432322600813,
+  "n_train": 1231,
+  "formula": "hired ~ assessment_score + C(source_channel, Treatment('Job Board')) + C(role_family)"
+}

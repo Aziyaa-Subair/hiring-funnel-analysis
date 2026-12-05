@@ -1,0 +1,4 @@
+gender,n,actual_hire_rate,mean_predicted,mean_assessment_score
+Female,765,0.1085,0.1193,57.3725
+Male,907,0.1687,0.1743,62.1301
+Undisclosed,86,0.1395,0.1523,60.9302
