@@ -1,0 +1,6 @@
+source_channel,candidates,avg_days_to_decision,hires,avg_days_to_hire,median_days_to_decision,median_days_to_hire
+Agency,639,18.3,22,61.7,14.0,61.0
+Referral,591,13.3,43,41.9,10.0,41.0
+LinkedIn,1493,11.4,84,41.0,6.0,41.0
+Company Website,1047,11.0,58,40.2,6.0,39.0
+Job Board,1230,9.6,41,42.2,6.0,41.0

@@ -1,0 +1,31 @@
+source_channel,stage_order,stage,candidates,pct_from_previous,pct_of_applicants
+Agency,1,Applied,639,,100.0
+Agency,2,Screened,385,60.3,60.3
+Agency,3,Assessment,269,69.9,42.1
+Agency,4,Interview,121,45.0,18.9
+Agency,5,Offer,35,28.9,5.5
+Agency,6,Hired,22,62.9,3.4
+Company Website,1,Applied,1047,,100.0
+Company Website,2,Screened,514,49.1,49.1
+Company Website,3,Assessment,356,69.3,34.0
+Company Website,4,Interview,178,50.0,17.0
+Company Website,5,Offer,76,42.7,7.3
+Company Website,6,Hired,58,76.3,5.5
+Job Board,1,Applied,1230,,100.0
+Job Board,2,Screened,499,40.6,40.6
+Job Board,3,Assessment,338,67.7,27.5
+Job Board,4,Interview,167,49.4,13.6
+Job Board,5,Offer,49,29.3,4.0
+Job Board,6,Hired,41,83.7,3.3
+LinkedIn,1,Applied,1493,,100.0
+LinkedIn,2,Screened,766,51.3,51.3
+LinkedIn,3,Assessment,530,69.2,35.5
+LinkedIn,4,Interview,265,50.0,17.7
+LinkedIn,5,Offer,110,41.5,7.4
+LinkedIn,6,Hired,84,76.4,5.6
+Referral,1,Applied,591,,100.0
+Referral,2,Screened,355,60.1,60.1
+Referral,3,Assessment,265,74.6,44.8
+Referral,4,Interview,140,52.8,23.7
+Referral,5,Offer,49,35.0,8.3
+Referral,6,Hired,43,87.8,7.3
