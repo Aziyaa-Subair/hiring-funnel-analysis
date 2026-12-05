@@ -66,6 +66,10 @@ where = (f"WHERE c.application_date BETWEEN '{start}' AND '{end}' "
 st.title("Hiring Funnel Analysis")
 st.caption("Where do we lose candidates, which channels work, and does any stage disadvantage a group?")
 
+if df.empty:
+    st.warning("No candidates match these filters. Widen the date range or add more role families or regions.")
+    st.stop()
+
 if len(df) < 200:
     st.warning(f"Only {len(df)} candidates match these filters, so the tests below will be unreliable.")
 
@@ -106,7 +110,7 @@ ai["row"] = ai.dimension.str.title() + ": " + ai.group
 grid = ai.pivot(index="row", columns="transition", values="impact_ratio")
 grid = grid[ai.sort_values("from_order").transition.unique()]
 status = ai.pivot(index="row", columns="transition", values="status").loc[grid.index, grid.columns]
-labels = grid.apply(lambda col: col.map("{:.2f}".format)) + status.replace({adverse_impact.ADVERSE: " ✖", adverse_impact.NOISE: " ?",
+labels = grid.apply(lambda col: col.map(lambda v: "–" if pd.isna(v) else f"{v:.2f}")) + status.replace({adverse_impact.ADVERSE: " ✖", adverse_impact.NOISE: " ?",
                                                      adverse_impact.SMALL: "<br>n<30"}).where(
     status.isin([adverse_impact.ADVERSE, adverse_impact.NOISE, adverse_impact.SMALL]), "")
 fig = go.Figure(go.Heatmap(

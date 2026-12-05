@@ -85,6 +85,27 @@ def test_assessment_score_null_iff_not_reached():
     assert bad.n.iloc[0] == 0
 
 
+def test_four_fifths_handles_stages_nobody_reached():
+    # One day of applications: later stages are reached by nobody, or nobody passes them.
+    sel = adverse_impact.selection_table("WHERE c.application_date BETWEEN '2026-03-01' AND '2026-03-01'")
+    res = adverse_impact.four_fifths(sel)                  # used to raise IndexError
+    assert not res.empty
+    assert res.transition.nunique() < 5                    # empty stages are skipped
+    assert not res[res.impact_ratio.isna()].status.ne(adverse_impact.NO_PASSES).any()
+
+
+@pytest.mark.parametrize("dates", [("2026-03-01", "2026-03-01"), ("2026-01-01", "2026-12-31")])
+def test_dashboard_runs_with_narrow_and_full_filters(dates):
+    from datetime import date
+
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"),
+                           default_timeout=60).run()
+    at.date_input[0].set_value(tuple(date.fromisoformat(d) for d in dates)).run()
+    assert not at.exception, at.exception
+
+
 def test_roc_auc_helper():
     assert roc_auc(np.array([0, 0, 1, 1]), np.array([0.1, 0.2, 0.8, 0.9])) == 1.0
     assert roc_auc(np.array([0, 1, 0, 1]), np.array([0.5, 0.5, 0.5, 0.5])) == 0.5

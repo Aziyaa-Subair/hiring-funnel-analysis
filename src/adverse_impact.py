@@ -25,6 +25,9 @@ NOISE = "Flag: not significant"       # ratio < 0.8 but could be chance
 SMALL = "Small sample"                # too few candidates to judge
 OK = "Pass"
 REF = "Reference"
+NO_PASSES = "No one passed"           # impact ratio undefined
+COLUMNS = ["dimension", "transition", "from_order", "group", "entered", "passed", "selection_rate",
+           "reference_group", "impact_ratio", "flagged", "fisher_p", "status"]
 
 
 def selection_table(where_sql=""):
@@ -36,6 +39,8 @@ def four_fifths(sel):
     rows = []
     for (dim, transition), g in sel.groupby(["dimension", "transition"], sort=False):
         g = g[g.entered > 0].copy()
+        if g.empty:            # nobody reached this stage (possible with narrow dashboard filters)
+            continue
         g["rate"] = g.passed / g.entered
         # Reference = highest rate among groups big enough to trust (so a group of 5 can't set the bar)
         big = g[g.entered >= MIN_GROUP_N]
@@ -43,7 +48,9 @@ def four_fifths(sel):
         for _, r in g.iterrows():
             ratio = r.rate / ref.rate if ref.rate > 0 else np.nan
             p = np.nan
-            if r.group == ref.group:
+            if np.isnan(ratio):   # nobody in any group passed, so there is nothing to compare
+                status = NO_PASSES
+            elif r.group == ref.group:
                 status = REF
             elif r.entered < MIN_GROUP_N:
                 status = SMALL
@@ -59,7 +66,7 @@ def four_fifths(sel):
                          "selection_rate": r.rate, "reference_group": ref.group,
                          "impact_ratio": ratio, "flagged": bool(ratio < FOUR_FIFTHS and status != SMALL),
                          "fisher_p": p, "status": status})
-    return pd.DataFrame(rows).sort_values(["dimension", "from_order", "group"]).reset_index(drop=True)
+    return pd.DataFrame(rows, columns=COLUMNS).sort_values(["dimension", "from_order", "group"]).reset_index(drop=True)
 
 
 # Diverging colour scale centred on the 0.80 threshold: red = below, blue = above.
