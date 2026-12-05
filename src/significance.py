@@ -22,10 +22,10 @@ PLANNED_PAIRS = [("Referral", "Job Board"), ("LinkedIn", "Company Website")]
 
 
 def channel_counts(where_sql=""):
-    """Applicants and hires per channel. `where_sql` lets the dashboard apply filters."""
+    """Applicants and hires per channel. `where_sql` (using alias c) lets the dashboard filter."""
     return query(f"""
         SELECT source_channel, COUNT(*) AS applicants, SUM(hired) AS hires
-        FROM candidates {where_sql}
+        FROM candidates c {where_sql}
         GROUP BY source_channel ORDER BY source_channel
     """).set_index("source_channel")
 

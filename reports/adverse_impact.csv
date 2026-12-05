@@ -1,0 +1,31 @@
+dimension,transition,from_order,group,entered,passed,selection_rate,reference_group,impact_ratio,flagged,fisher_p,status
+gender,Applied → Screened,1,Female,2264,1135,0.5013250883392226,Male,0.9852795249471104,False,,Pass
+gender,Applied → Screened,1,Male,2439,1241,0.5088150881508815,Male,1.0,False,,Reference
+gender,Applied → Screened,1,Undisclosed,297,143,0.48148148148148145,Male,0.94627988181574,False,,Pass
+gender,Screened → Assessment,2,Female,1135,765,0.6740088105726872,Male,0.9222105114892005,False,,Pass
+gender,Screened → Assessment,2,Male,1241,907,0.7308622078968574,Male,1.0,False,,Reference
+gender,Screened → Assessment,2,Undisclosed,143,86,0.6013986013986014,Male,0.8228618129389903,False,,Pass
+gender,Assessment → Interview,3,Female,765,305,0.39869281045751637,Male,0.6967521755009005,True,1.4451464035197794e-12,Adverse impact
+gender,Assessment → Interview,3,Male,907,519,0.5722160970231532,Male,1.0,False,,Reference
+gender,Assessment → Interview,3,Undisclosed,86,47,0.5465116279069767,Male,0.9550790876909979,False,,Pass
+gender,Interview → Offer,4,Female,305,115,0.3770491803278688,Female,1.0,False,,Reference
+gender,Interview → Offer,4,Male,519,189,0.36416184971098264,Female,0.9658205579291279,False,,Pass
+gender,Interview → Offer,4,Undisclosed,47,15,0.3191489361702128,Female,0.8464384828862166,False,,Pass
+gender,Offer → Hired,5,Female,115,83,0.7217391304347827,Male,0.8915601023017903,False,,Pass
+gender,Offer → Hired,5,Male,189,153,0.8095238095238095,Male,1.0,False,,Reference
+gender,Offer → Hired,5,Undisclosed,15,12,0.8,Male,0.9882352941176471,False,,Small sample
+region,Applied → Screened,1,APAC,1272,613,0.48191823899371067,Americas,0.9411452604563273,False,,Pass
+region,Applied → Screened,1,Americas,1742,892,0.5120551090700345,Americas,1.0,False,,Reference
+region,Applied → Screened,1,EMEA,1986,1014,0.5105740181268882,Americas,0.9971075555796403,False,,Pass
+region,Screened → Assessment,2,APAC,613,424,0.6916802610114192,EMEA,0.9795583584714791,False,,Pass
+region,Screened → Assessment,2,Americas,892,618,0.6928251121076233,EMEA,0.9811796978730866,False,,Pass
+region,Screened → Assessment,2,EMEA,1014,716,0.7061143984220908,EMEA,1.0,False,,Reference
+region,Assessment → Interview,3,APAC,424,228,0.5377358490566038,APAC,1.0,False,,Reference
+region,Assessment → Interview,3,Americas,618,281,0.4546925566343042,APAC,0.8455686140918639,False,,Pass
+region,Assessment → Interview,3,EMEA,716,362,0.505586592178771,APAC,0.9402136626482408,False,,Pass
+region,Interview → Offer,4,APAC,228,80,0.3508771929824561,EMEA,0.9339525283797729,False,,Pass
+region,Interview → Offer,4,Americas,281,103,0.3665480427046263,EMEA,0.9756646430814319,False,,Pass
+region,Interview → Offer,4,EMEA,362,136,0.3756906077348066,EMEA,1.0,False,,Reference
+region,Offer → Hired,5,APAC,80,62,0.775,EMEA,0.975925925925926,False,,Pass
+region,Offer → Hired,5,Americas,103,78,0.7572815533980582,EMEA,0.9536138079827401,False,,Pass
+region,Offer → Hired,5,EMEA,136,108,0.7941176470588235,EMEA,1.0,False,,Reference
