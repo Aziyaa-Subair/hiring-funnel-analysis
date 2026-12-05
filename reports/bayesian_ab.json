@@ -1,0 +1,55 @@
+{
+  "comparisons": [
+    {
+      "a": "Referral",
+      "b": "Job Board",
+      "a_hires": 43,
+      "a_applicants": 591,
+      "b_hires": 41,
+      "b_applicants": 1230,
+      "a_mean": 0.07415297866449919,
+      "b_mean": 0.034083603889167494,
+      "a_ci": [
+        0.054541647152473206,
+        0.09650466934941199
+      ],
+      "b_ci": [
+        0.02468471341955806,
+        0.04489400561926118
+      ],
+      "prob_a_better": 0.99993,
+      "uplift_mean": 1.2270954778856566,
+      "uplift_ci": [
+        0.439971941849353,
+        2.301307089757274
+      ],
+      "conclusion": "There is a >99.9% probability that Referral truly hires at a higher rate than Job Board. Expected uplift: +123% (95% credible interval +44% to +230%)."
+    },
+    {
+      "a": "LinkedIn",
+      "b": "Company Website",
+      "a_hires": 84,
+      "a_applicants": 1493,
+      "b_hires": 58,
+      "b_applicants": 1047,
+      "a_mean": 0.056831829218117524,
+      "b_mean": 0.05624751740249662,
+      "a_ci": [
+        0.04564998735785174,
+        0.06913087021460122
+      ],
+      "b_ci": [
+        0.04308423009820318,
+        0.07091596403211345
+      ],
+      "prob_a_better": 0.52954,
+      "uplift_mean": 0.026793338809337878,
+      "uplift_ci": [
+        -0.26418132180153797,
+        0.4033030210061114
+      ],
+      "conclusion": "There is a 53.0% probability that LinkedIn truly hires at a higher rate than Company Website. Expected uplift: +3% (95% credible interval -26% to +40%). That is close to a coin flip: the data can't tell these channels apart."
+    }
+  ],
+  "frequentist_vs_bayesian": "What the Bayesian view adds: the p-value answers \"if the channels were identical, how surprising would this data be?\", which is hard to act on. The posterior answers the manager's question directly: \"how likely is Referral better, and by how much?\". For LinkedIn vs Company Website, a large p-value only says \"no evidence of a difference\", while the posterior gives a ~50% chance either way and a wide credible interval for the uplift that spans zero, which shows how much uncertainty is left. The posterior can also be updated as new hires come in, using today's posterior as tomorrow's prior."
+}
